@@ -1,0 +1,84 @@
+<!-- backend/templates/customer/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-success">
+    <div class="container">
+      <span class="navbar-brand">Table-Track</span>
+      <span class="text-white">Hello, <b id="user-name"></b></span>
+      <button class="btn btn-light btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5>Book a Table</h5>
+            <a href="{{ url_for('book_table_page') }}" class="btn btn-outline-success">Reserve Now</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h5>Browse Hotels</h5>
+            <a href="{{ url_for('hotel_page', hotel=1) }}" class="btn btn-outline-primary">View Hotel</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-body">
+            <h5>Order Food</h5>
+            <a href="{{ url_for('order_food_page') }}" class="btn btn-outline-warning">Place Order</a>
+          </div>
+        </div>
+        <div class="card mt-4">
+          <div class="card-body">
+            <h5>Track Order Status</h5>
+            <input type="number" class="form-control mb-2" id="order-id" placeholder="Enter Order ID">
+            <button class="btn btn-info" onclick="checkStatus()">Check Status</button>
+            <div id="status-result" class="mt-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { getCurrentUser } from "{{ url_for('static', filename='js/auth.js') }}";
+    import { getOrderStatus } from "{{ url_for('static', filename='js/order.js') }}";
+
+    const user = getCurrentUser();
+    if (!user.id) {
+      alert('Please log in first.');
+      window.location.href = "{{ url_for('login_page') }}";
+    } else {
+      document.getElementById('user-name').textContent = user.name;
+    }
+
+    window.logout = () => {
+      localStorage.clear();
+      window.location.href = "{{ url_for('home') }}";
+    };
+
+    window.checkStatus = async () => {
+      const id = document.getElementById('order-id').value;
+      if (!id) return;
+      try {
+        const data = await getOrderStatus(id);
+        document.getElementById('status-result').innerHTML = 
+          `<div class="alert alert-info">Status: <b>${data.status}</b></div>`;
+      } catch (err) {
+        document.getElementById('status-result').innerHTML = 
+          `<div class="alert alert-danger">Order not found</div>`;
+      }
+    };
+  </script>
+</body>
+</html>

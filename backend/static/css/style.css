@@ -1,0 +1,82 @@
+/* Global styles for Table-Track */
+:root {
+  --primary: #28a745; /* Bootstrap success green */
+  --secondary: #007bff; /* Bootstrap primary blue */
+  --light: #f8f9fa;
+  --dark: #343a40;
+  --danger: #dc3545;
+  --warning: #ffc107;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+/* Navbar adjustments */
+.navbar-brand,
+.navbar-brand:hover {
+  font-weight: bold;
+  color: white !important;
+}
+
+/* Cards */
+.card {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* Buttons */
+.btn {
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-weight: 500;
+}
+.btn-success {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-success:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 6px;
+}
+
+/* Footer (if added later) */
+footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  background-color: var(--light);
+  text-align: center;
+  color: var(--dark);
+  font-size: 0.9rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-size: 1.75rem;
+  }
+}
